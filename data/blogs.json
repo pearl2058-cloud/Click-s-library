@@ -1,0 +1,37 @@
+[
+  {
+    "id": "post-1",
+    "slug": "inside-kathmandu-tech-ecosystem-2026",
+    "title": "Inside Kathmandu’s Booming Tech Ecosystem: AI, Outsourcing & Global Reach",
+    "nepaliTitle": "काठमाडौँको प्रविधि उद्योग: एआई, आउटसोर्सिङ र विश्वव्यापी पहुँच",
+    "categoryId": "it-tech",
+    "categoryName": "IT Companies",
+    "excerpt": "From Kupondole tech corridors to Naxal innovation hubs, how Nepali software studios and fintech engineers are serving Fortune 500 enterprises.",
+    "author": {
+      "name": "Aarav Shrestha",
+      "role": "Tech & Enterprise Editor",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+    },
+    "publishedAt": "2026-04-10",
+    "readTime": "6 min read",
+    "coverPhoto": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80",
+        "caption": "Engineers collaborating inside a Kupondole technology hub with modern workstation setups.",
+        "photographer": "Prashant Maharjan",
+        "location": "Kupondole, Lalitpur"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+        "caption": "Sprint planning and architecture review meeting at a Kathmandu digital agency.",
+        "photographer": "Sunil Thapa",
+        "location": "Naxal, Kathmandu"
+      }
+    ],
+    "tags": ["Tech & Digital", "Software Houses", "Kathmandu Startups", "IT Outsourcing"],
+    "featured": true,
+    "likes": 348,
+    "views": 4120
+  }
+]

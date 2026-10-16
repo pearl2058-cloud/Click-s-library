@@ -1,0 +1,6 @@
+{
+  "name": "Clicks Library - Nepal's Premier Business & Services Directory",
+  "description": "Clicks Library is Nepal's comprehensive verified business directory and smart discovery platform covering enterprises, healthcare, academic institutions, tech firms, and emergency services across Nepal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

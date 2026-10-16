@@ -1,0 +1,27 @@
+[
+  {
+    "id": "usr-superadmin",
+    "email": "admin@clickslibrary.np",
+    "passwordHash": "admin123",
+    "name": "Super Administrator",
+    "role": "superadmin",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "usr-owner-bmcth",
+    "email": "owner@clickslibrary.np",
+    "passwordHash": "owner123",
+    "name": "Verified Business Owner",
+    "role": "owner",
+    "businessName": "Birat Medical College & Teaching Hospital (BMCTH)",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "usr-pearl",
+    "email": "pearl2058@gmail.com",
+    "passwordHash": "user123",
+    "name": "Pearl Shakya",
+    "role": "user",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  }
+]

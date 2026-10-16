@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sub-101",
+    "email": "aarav.shrestha@kathmandutech.np",
+    "categories": [
+      "all",
+      "tech",
+      "kathmandu"
+    ],
+    "province": "Bagmati Province",
+    "subscribedAt": "2026-04-01T09:30:00.000Z",
+    "status": "active",
+    "source": "footer-newsletter"
+  },
+  {
+    "id": "sub-102",
+    "email": "sunita.pokharel@himalayantravel.com",
+    "categories": [
+      "tourism",
+      "pokhara"
+    ],
+    "province": "Gandaki Province",
+    "subscribedAt": "2026-04-03T14:15:00.000Z",
+    "status": "active",
+    "source": "footer-newsletter"
+  },
+  {
+    "id": "sub-103",
+    "email": "bikash.thapa@biratmed.org",
+    "categories": [
+      "health"
+    ],
+    "province": "Koshi Province",
+    "subscribedAt": "2026-04-05T11:45:00.000Z",
+    "status": "active",
+    "source": "footer-newsletter"
+  },
+  {
+    "id": "sub-104",
+    "email": "prashant.adhikari@nepalchamber.org.np",
+    "categories": [
+      "all",
+      "tech"
+    ],
+    "province": "Bagmati Province",
+    "subscribedAt": "2026-04-08T16:20:00.000Z",
+    "status": "active",
+    "source": "footer-newsletter"
+  },
+  {
+    "id": "sub-105",
+    "email": "deepa.gurung@pokharahotels.np",
+    "categories": [
+      "tourism",
+      "all"
+    ],
+    "province": "Gandaki Province",
+    "subscribedAt": "2026-04-10T10:05:00.000Z",
+    "status": "active",
+    "source": "footer-newsletter"
+  },
+  {
+    "id": "sub-1791829790090-c08l",
+    "email": "manish.adhikari@pokhara.com.np",
+    "categories": [
+      "tourism",
+      "pokhara"
+    ],
+    "province": "All Nepal",
+    "subscribedAt": "2026-10-12T18:29:50.090Z",
+    "status": "active",
+    "source": "footer-newsletter"
+  }
+]
