@@ -221,15 +221,6 @@ export const DeskLamp: React.FC<DeskLampProps> = ({
 
       </div>
 
-      {/* Helpful Interactive Caption Badge underneath */}
-      <button 
-        onClick={handlePullString}
-        className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-medium text-slate-300 hover:text-white transition-all cursor-pointer shadow-md active:scale-95"
-      >
-        <span className={`w-2 h-2 rounded-full ${isOn ? 'bg-amber-400 shadow-[0_0_8px_#fbbf24] animate-pulse' : 'bg-slate-500'}`} />
-        <span>{isOn ? 'Lamp is ON (Click bead to turn off)' : 'Lamp is OFF (Click bead to turn on)'}</span>
-      </button>
-
     </div>
   );
 };

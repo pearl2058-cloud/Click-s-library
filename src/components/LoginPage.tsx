@@ -14,7 +14,6 @@ import {
   Check,
   User,
   Building2,
-  Code2,
   Lightbulb
 } from 'lucide-react';
 import { AuthUser } from '../types/directory';
@@ -63,9 +62,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [mode, setMode] = useState<'login' | 'signup'>('login');
-  
-  // Show code snippet preview from video
-  const [showCodePreview, setShowCodePreview] = useState(false);
 
   // Security Rate Limiting & Lockout
   const [failedAttempts, setFailedAttempts] = useState(0);
@@ -526,21 +522,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           <span>Back to Directory</span>
         </button>
 
-        {/* Video reference title pill & code toggle */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setShowCodePreview(!showCodePreview)}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/30 text-[11px] font-semibold text-purple-200 transition-all cursor-pointer"
-            title="Toggle CSS code card from reference video"
-          >
-            <Code2 className="w-3.5 h-3.5 text-purple-300" />
-            <span>{showCodePreview ? 'Hide CSS Card' : 'CSS Source'}</span>
-          </button>
-
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-slate-300">
-            <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]" />
-            <span>Clicks Library • Nepal</span>
-          </div>
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-slate-300">
+          <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]" />
+          <span>Clicks Library • Nepal</span>
         </div>
       </header>
 
@@ -898,42 +882,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           </div>
 
         </div>
-
-        {/* BOTTOM PURPLE CODE SNIPPET TERMINAL (Directly from Video Frame) */}
-        {showCodePreview && (
-          <div className="w-full max-w-md mx-auto mt-10 rounded-2xl bg-[#581c87]/90 border border-purple-400/30 p-4 font-mono text-xs text-purple-100 shadow-2xl backdrop-blur-xl animate-in slide-in-from-bottom-5">
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-purple-400/20 text-[11px] text-purple-300">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                <span className="ml-2 font-sans font-bold">CodeByGaurav.css</span>
-              </div>
-              <button
-                onClick={() => setShowCodePreview(false)}
-                className="text-purple-300 hover:text-white cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-            <pre className="text-[11px] text-purple-200 overflow-x-auto leading-relaxed">
-{`/* login form */
-.login-form {
-  width: 340px;
-  padding: 2.5rem;
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(70px);
-  transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}`}
-            </pre>
-          </div>
-        )}
 
       </main>
 
