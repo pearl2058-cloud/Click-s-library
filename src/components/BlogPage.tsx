@@ -384,17 +384,17 @@ export const BlogPage: React.FC<BlogPageProps> = ({
 
             {/* Related Verified Directory Listings in this Category */}
             {relatedListings.length > 0 && (
-              <div className="bg-blue-50/70 border border-blue-200 rounded-3xl p-6 space-y-4">
+              <div className="bg-brand-teal/10 border border-brand-teal/30 rounded-3xl p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-[#1e60f2]" />
+                    <Building2 className="w-5 h-5 text-brand-orange" />
                     <h3 className="text-base font-extrabold text-slate-900 font-['Outfit']">
                       Verified {activeArticle.categoryName} in Nepal
                     </h3>
                   </div>
                   <button
                     onClick={(e) => handleCategoryRedirect(activeArticle.categoryId, e)}
-                    className="text-xs font-bold text-[#1e60f2] hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-brand-orange hover:text-brand-orange-hover hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <span>View all directory listings</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -498,9 +498,15 @@ export const BlogPage: React.FC<BlogPageProps> = ({
                         </span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug">
+                      <h3 className="text-base sm:text-lg font-black text-white group-hover:text-brand-orange transition-colors leading-snug drop-shadow-xs">
                         {post.title}
                       </h3>
+
+                      {post.nepaliTitle && (
+                        <p className="text-xs sm:text-sm font-semibold text-brand-teal-light mt-1.5 leading-snug">
+                          {post.nepaliTitle}
+                        </p>
+                      )}
 
                       <p className="text-xs text-slate-300 mt-2 line-clamp-2 leading-relaxed">
                         {post.excerpt}

@@ -315,7 +315,7 @@ export const PopularTrendingSection: React.FC<PopularTrendingSectionProps> = ({
               onClick={() => setActiveSort('demand')}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeSort === 'demand'
-                  ? 'bg-red-600 text-white shadow-xs'
+                  ? 'bg-brand-orange text-white shadow-xs'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -337,7 +337,7 @@ export const PopularTrendingSection: React.FC<PopularTrendingSectionProps> = ({
               onClick={() => setActiveSort('clicks')}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeSort === 'clicks'
-                  ? 'bg-blue-600 text-white shadow-xs'
+                  ? 'bg-brand-teal text-white shadow-xs'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -356,7 +356,7 @@ export const PopularTrendingSection: React.FC<PopularTrendingSectionProps> = ({
 
           // Rank styling accents
           const rankColor = rank === 1 
-            ? 'bg-amber-500 text-slate-950' 
+            ? 'bg-brand-orange text-white' 
             : rank === 2 
             ? 'bg-slate-300 text-slate-900' 
             : rank === 3 
@@ -369,8 +369,8 @@ export const PopularTrendingSection: React.FC<PopularTrendingSectionProps> = ({
               onClick={() => onSelectCategory(cat.id)}
               className={`group relative flex flex-col justify-between p-5 rounded-3xl transition-all duration-300 cursor-pointer border backdrop-blur-xl ${
                 isCurrent
-                  ? 'bg-slate-850/95 ring-2 ring-cyan-400 border-cyan-400 shadow-xl shadow-cyan-500/10 scale-[1.01]'
-                  : 'bg-slate-900/75 hover:bg-slate-850/90 border-slate-800/80 hover:border-cyan-500/50 shadow-xl hover:shadow-cyan-950/30 hover:-translate-y-1'
+                  ? 'bg-slate-850/95 ring-2 ring-brand-orange border-brand-orange shadow-xl shadow-brand-orange/15 scale-[1.01]'
+                  : 'bg-slate-900/75 hover:bg-slate-850/90 border-slate-800/80 hover:border-brand-orange/50 shadow-xl hover:shadow-brand-orange/10 hover:-translate-y-1'
               }`}
             >
               {/* Header: Rank + Icon + Growth */}
@@ -380,7 +380,7 @@ export const PopularTrendingSection: React.FC<PopularTrendingSectionProps> = ({
                     <span className={`w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-xs font-['Outfit'] shadow-2xs ${rankColor}`}>
                       #{rank}
                     </span>
-                    <div className="w-10 h-10 rounded-2xl bg-slate-800 text-slate-200 group-hover:bg-cyan-500/20 group-hover:text-cyan-300 flex items-center justify-center transition-colors border border-slate-700/60">
+                    <div className="w-10 h-10 rounded-2xl bg-slate-800 text-slate-200 group-hover:bg-brand-orange/20 group-hover:text-brand-orange flex items-center justify-center transition-colors border border-slate-700/60">
                       {iconComponentMap[cat.icon] || <LayoutGrid className="w-5 h-5" />}
                     </div>
                   </div>
@@ -392,7 +392,7 @@ export const PopularTrendingSection: React.FC<PopularTrendingSectionProps> = ({
                 </div>
 
                 {/* Category Title & Volume */}
-                <h3 className="text-base font-extrabold text-white group-hover:text-cyan-400 transition-colors font-['Outfit'] line-clamp-1">
+                <h3 className="text-base font-extrabold text-white group-hover:text-brand-orange transition-colors font-['Outfit'] line-clamp-1">
                   {cat.name}
                 </h3>
                 <p className="text-[11px] text-slate-300 mt-1 font-medium line-clamp-2 leading-relaxed">
@@ -402,7 +402,7 @@ export const PopularTrendingSection: React.FC<PopularTrendingSectionProps> = ({
                 {/* Live Real-Time Metrics Strip */}
                 <div className="grid grid-cols-2 gap-2 mt-4 p-2.5 rounded-2xl bg-slate-950/70 border border-slate-800/80 text-xs">
                   <div className="flex items-center gap-1.5">
-                    <MousePointerClick className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <MousePointerClick className="w-3.5 h-3.5 text-brand-teal-light shrink-0" />
                     <div>
                       <p className="text-[10px] text-slate-400 font-semibold uppercase">Clicks</p>
                       <p className="font-extrabold text-white">{cat.totalClicks.toLocaleString()}</p>
@@ -449,7 +449,7 @@ export const PopularTrendingSection: React.FC<PopularTrendingSectionProps> = ({
                   <span className="text-slate-400 text-[11px]">{cat.listingCount} verified listings</span>
                 )}
 
-                <div className="inline-flex items-center gap-1 font-bold text-cyan-400 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all shrink-0">
+                <div className="inline-flex items-center gap-1 font-bold text-brand-orange group-hover:text-brand-orange-light group-hover:translate-x-0.5 transition-all shrink-0">
                   <span className="text-xs">Explore</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </div>

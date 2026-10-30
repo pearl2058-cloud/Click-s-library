@@ -134,27 +134,24 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => onNavigate('home')}
               className="flex items-center gap-2.5 cursor-pointer shrink-0 select-none group"
             >
-              {/* Circular cyan/blue badge with 3 vertical bars logo */}
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform shrink-0">
-                <svg 
-                  viewBox="0 0 24 24" 
-                  fill="none" 
-                  className="w-5 h-5 text-white" 
-                  stroke="currentColor" 
-                  strokeWidth="2.6" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                >
-                  <line x1="7" y1="5" x2="7" y2="19" />
-                  <line x1="12" y1="4" x2="12" y2="20" />
-                  <line x1="17" y1="6" x2="19" y2="19" />
-                </svg>
+              {/* ClickDigitals Logo container */}
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white p-1 flex items-center justify-center shadow-md shadow-brand-orange/20 group-hover:scale-105 transition-transform shrink-0 border border-slate-700/50">
+                <img 
+                  src="/assets/aistudio/image_384131dd.png" 
+                  alt="ClickDigitals Logo" 
+                  className="w-full h-full object-contain"
+                />
               </div>
 
-              {/* Brand Text: Clicks (white) + Library (cyan) */}
-              <div className="flex items-center">
-                <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-white font-['Outfit']">
-                  Clicks<span className="text-cyan-400">Library</span>
+              {/* Brand Text: Clicks (white) + Library (brand orange) */}
+              <div className="flex flex-col justify-center">
+                <div className="flex items-center">
+                  <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-white font-['Outfit']">
+                    Clicks<span className="text-brand-orange">Library</span>
+                  </span>
+                </div>
+                <span className="hidden sm:inline-block text-[9px] uppercase font-bold tracking-widest text-brand-teal-light leading-none -mt-0.5">
+                  by ClickDigitals
                 </span>
               </div>
             </div>
@@ -164,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({
               onSubmit={handleSearchFormSubmit}
               className="hidden md:flex items-center gap-2 flex-1 max-w-sm lg:max-w-md xl:max-w-lg"
             >
-              <div className="flex items-center rounded-full border border-slate-700/80 bg-slate-900/80 hover:border-slate-600 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500/20 transition-all px-3.5 py-2 w-full shadow-inner">
+              <div className="flex items-center rounded-full border border-slate-700/80 bg-slate-900/80 hover:border-slate-600 focus-within:border-brand-teal focus-within:ring-2 focus-within:ring-brand-teal/20 transition-all px-3.5 py-2 w-full shadow-inner">
                 <Search className="w-4 h-4 text-slate-400 mr-2 shrink-0" />
                 <input
                   type="text"
@@ -177,7 +174,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 type="submit"
-                className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-semibold px-5 py-2 shadow-md transition-colors shrink-0 cursor-pointer active:scale-98"
+                className="rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover hover:from-brand-orange-hover hover:to-brand-orange text-white text-xs sm:text-sm font-semibold px-5 py-2 shadow-md shadow-brand-orange/20 transition-colors shrink-0 cursor-pointer active:scale-98"
               >
                 Search
               </button>
@@ -193,8 +190,8 @@ export const Header: React.FC<HeaderProps> = ({
                   const el = document.getElementById('directory-results');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className={`hover:text-cyan-400 transition-colors cursor-pointer ${
-                  currentView === 'home' && !searchQuery ? 'text-cyan-400 font-semibold' : ''
+                className={`hover:text-brand-orange transition-colors cursor-pointer ${
+                  currentView === 'home' && !searchQuery ? 'text-brand-orange font-semibold' : ''
                 }`}
               >
                 Browse
@@ -205,10 +202,10 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsCategoriesDropdownOpen(!isCategoriesDropdownOpen)}
-                  className="flex items-center gap-1 hover:text-cyan-400 transition-colors cursor-pointer py-1"
+                  className="flex items-center gap-1 hover:text-brand-teal-light transition-colors cursor-pointer py-1"
                 >
                   <span>Categories</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isCategoriesDropdownOpen ? 'rotate-180 text-cyan-400' : 'text-slate-400'}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isCategoriesDropdownOpen ? 'rotate-180 text-brand-orange' : 'text-slate-400'}`} />
                 </button>
 
                 {isCategoriesDropdownOpen && (
@@ -222,7 +219,7 @@ export const Header: React.FC<HeaderProps> = ({
                         type="button"
                         onClick={() => handleSelectCategory(cat.id)}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                          selectedCategory === cat.id ? 'bg-cyan-950/60 text-cyan-300 border border-cyan-800/40' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                          selectedCategory === cat.id ? 'bg-brand-teal/20 text-brand-teal-light border border-brand-teal/40' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
                         }`}
                       >
                         <span>{cat.name}</span>
@@ -248,8 +245,8 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Compare */}
               <button
                 onClick={() => onNavigate('compare-hub')}
-                className={`hover:text-cyan-400 transition-colors cursor-pointer ${
-                  currentView.startsWith('compare') ? 'text-cyan-400 font-semibold' : ''
+                className={`hover:text-brand-orange transition-colors cursor-pointer ${
+                  currentView.startsWith('compare') ? 'text-brand-orange font-semibold' : ''
                 }`}
               >
                 Compare
@@ -258,8 +255,8 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Calendar */}
               <button
                 onClick={() => onNavigate('calendar')}
-                className={`flex items-center gap-1.5 hover:text-cyan-400 transition-colors cursor-pointer ${
-                  currentView === 'calendar' ? 'text-cyan-400 font-semibold' : ''
+                className={`flex items-center gap-1.5 hover:text-brand-orange transition-colors cursor-pointer ${
+                  currentView === 'calendar' ? 'text-brand-orange font-semibold' : ''
                 }`}
               >
                 <Calendar className="w-4 h-4 text-slate-400" />
@@ -269,8 +266,8 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Blog */}
               <button
                 onClick={() => onNavigate('blog')}
-                className={`flex items-center gap-1.5 hover:text-cyan-400 transition-colors cursor-pointer ${
-                  currentView === 'blog' ? 'text-cyan-400 font-semibold' : ''
+                className={`flex items-center gap-1.5 hover:text-brand-orange transition-colors cursor-pointer ${
+                  currentView === 'blog' ? 'text-brand-orange font-semibold' : ''
                 }`}
               >
                 <BookOpen className="w-4 h-4 text-slate-400" />
@@ -391,7 +388,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Mobile Search Input Bar */}
           <div className="md:hidden pb-3">
             <form onSubmit={handleSearchFormSubmit} className="flex items-center gap-2">
-              <div className="flex items-center rounded-full border border-slate-700/80 bg-slate-900/90 px-3.5 py-2 flex-1 shadow-inner focus-within:border-cyan-400">
+              <div className="flex items-center rounded-full border border-slate-700/80 bg-slate-900/90 px-3.5 py-2 flex-1 shadow-inner focus-within:border-brand-teal focus-within:ring-2 focus-within:ring-brand-teal/20">
                 <Search className="w-4 h-4 text-slate-400 mr-2 shrink-0" />
                 <input
                   type="text"
@@ -403,7 +400,7 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
               <button
                 type="submit"
-                className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 shadow-md cursor-pointer shrink-0 active:scale-95"
+                className="rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover text-white text-xs sm:text-sm font-semibold px-4 py-2 shadow-md shadow-brand-orange/20 cursor-pointer shrink-0 active:scale-95"
               >
                 Search
               </button>

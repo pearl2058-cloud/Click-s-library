@@ -134,8 +134,8 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
       {/* Section Header */}
       <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-slate-800/80">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/70 text-cyan-300 text-xs font-bold border border-cyan-800/60 mb-2.5">
-            <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-teal/15 text-brand-teal-light text-xs font-bold border border-brand-teal/30 mb-2.5">
+            <BookOpen className="w-3.5 h-3.5 text-brand-teal-light" />
             <span>Clicks Library Journal • Business, Culture & Stories</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit'] tracking-tight">
@@ -149,16 +149,16 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-cyan-400 text-slate-200 hover:text-cyan-300 text-xs font-bold transition-all shadow-md cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-800/90 border border-slate-700 hover:border-brand-teal text-slate-200 hover:text-brand-teal-light text-xs font-bold transition-all shadow-md cursor-pointer"
           >
-            <Camera className="w-3.5 h-3.5 text-cyan-400" />
+            <Camera className="w-3.5 h-3.5 text-brand-teal-light" />
             <span>Add Story with Photos</span>
           </button>
 
           {onNavigateToBlogPage && (
             <button
               onClick={onNavigateToBlogPage}
-              className="inline-flex items-center gap-1 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-xs font-bold transition-all shadow-md cursor-pointer"
+              className="inline-flex items-center gap-1 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-brand-orange to-brand-orange-hover hover:from-brand-orange-hover hover:to-brand-orange text-white text-xs font-bold transition-all shadow-md shadow-brand-orange/20 cursor-pointer"
             >
               <span>View All Articles</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -173,7 +173,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
           <article
             key={post.id}
             onClick={() => onOpenArticle ? onOpenArticle(post) : onNavigateToBlogPage && onNavigateToBlogPage()}
-            className="group bg-slate-950/70 hover:bg-slate-900/90 backdrop-blur-xl rounded-3xl border border-slate-800/80 hover:border-cyan-500/50 overflow-hidden shadow-xl hover:shadow-cyan-950/30 transition-all duration-300 flex flex-col justify-between cursor-pointer text-white"
+            className="group bg-slate-900 hover:bg-slate-850 rounded-3xl border border-slate-700/80 hover:border-brand-orange/60 overflow-hidden shadow-2xl hover:shadow-brand-orange/15 transition-all duration-300 flex flex-col justify-between cursor-pointer text-white"
           >
             {/* Top Image with Photo Count & Category Tag (Redirection) */}
             <div className="relative aspect-16/10 overflow-hidden bg-slate-800">
@@ -182,7 +182,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                 alt={post.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-black/30" />
 
               {/* Photo Feature Badge */}
               <button
@@ -190,10 +190,10 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                   e.stopPropagation();
                   setActivePhotoModal({ post, photoIndex: 0 });
                 }}
-                className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/80 backdrop-blur-md text-white text-[11px] font-bold border border-white/20 hover:bg-slate-900 transition-all cursor-pointer"
+                className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/90 backdrop-blur-md text-white text-[11px] font-bold border border-white/20 hover:bg-slate-900 transition-all cursor-pointer"
                 title="View photo gallery"
               >
-                <Camera className="w-3.5 h-3.5 text-cyan-400" />
+                <Camera className="w-3.5 h-3.5 text-brand-teal-light" />
                 <span>{post.photos.length} Photos</span>
               </button>
 
@@ -201,7 +201,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
               <button
                 onClick={(e) => handleCategoryClick(post.categoryId, e)}
                 title={`Explore ${post.categoryName} category`}
-                className="absolute top-3 right-3 px-3 py-1 rounded-full bg-slate-900/90 backdrop-blur-sm text-cyan-300 hover:bg-cyan-600 hover:text-white text-[11px] font-extrabold shadow-md transition-all cursor-pointer border border-cyan-800/60 flex items-center gap-1"
+                className="absolute top-3 right-3 px-3 py-1 rounded-full bg-slate-900/95 backdrop-blur-sm text-brand-teal-light hover:bg-brand-teal hover:text-white text-[11px] font-extrabold shadow-md transition-all cursor-pointer border border-brand-teal/40 flex items-center gap-1"
               >
                 <span>{post.categoryName}</span>
                 <ChevronRight className="w-3 h-3" />
@@ -209,20 +209,26 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
             </div>
 
             {/* Content Body */}
-            <div className="p-5 flex-1 flex flex-col justify-between">
+            <div className="p-5 flex-1 flex flex-col justify-between bg-slate-900/95">
               <div>
-                <div className="flex items-center gap-2 text-[11px] text-slate-400 mb-2">
+                <div className="flex items-center gap-2 text-[11px] text-slate-400 mb-2 font-medium">
                   <span>{post.publishedAt}</span>
                   <span>•</span>
                   <span className="flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-cyan-400" />
+                    <Clock className="w-3 h-3 text-brand-teal-light" />
                     {post.readTime}
                   </span>
                 </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug">
+                <h3 className="text-base sm:text-lg font-black text-white group-hover:text-brand-orange transition-colors leading-snug drop-shadow-xs">
                   {post.title}
                 </h3>
+
+                {post.nepaliTitle && (
+                  <p className="text-xs sm:text-sm font-semibold text-brand-teal-light mt-1.5 leading-snug">
+                    {post.nepaliTitle}
+                  </p>
+                )}
 
                 <p className="text-xs text-slate-300 mt-2 line-clamp-2 leading-relaxed">
                   {post.excerpt}
@@ -246,7 +252,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                 {/* Direct category explore trigger */}
                 <button
                   onClick={(e) => handleCategoryClick(post.categoryId, e)}
-                  className="text-[11px] font-bold text-cyan-400 hover:text-cyan-300 hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="text-[11px] font-bold text-brand-orange hover:text-brand-orange-light hover:underline flex items-center gap-0.5 cursor-pointer"
                 >
                   <span>In {post.categoryName}</span>
                   <ArrowRight className="w-3 h-3" />

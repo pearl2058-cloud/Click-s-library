@@ -444,19 +444,19 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
       <aside className="w-64 bg-white border-r border-slate-200/90 flex flex-col justify-between shrink-0 select-none hidden lg:flex">
         <div>
           {/* Top Logo */}
-          <div className="p-6 pb-4 border-b border-slate-100 flex items-center gap-3 cursor-pointer" onClick={() => onNavigate('home')}>
-            <div className="w-9 h-9 rounded-full bg-[#1e60f2] flex items-center justify-center text-white shadow-xs">
-              <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-white" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="7" y1="5" x2="7" y2="19" />
-                <line x1="12" y1="4" x2="12" y2="20" />
-                <line x1="17" y1="6" x2="19" y2="19" />
-              </svg>
+          <div className="p-6 pb-4 border-b border-slate-100 flex items-center gap-3 cursor-pointer group" onClick={() => onNavigate('home')}>
+            <div className="w-10 h-10 rounded-2xl bg-white p-1 flex items-center justify-center shadow-xs border border-slate-200 shrink-0 group-hover:scale-105 transition-transform">
+              <img 
+                src="/assets/aistudio/image_384131dd.png" 
+                alt="ClickDigitals Logo" 
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
-              <span className="font-extrabold text-lg tracking-tight text-slate-900 font-['Outfit']">
-                Clicks<span className="text-[#1e60f2]">Library</span>
+              <span className="font-extrabold text-lg tracking-tight text-slate-900 font-['Outfit'] block leading-none">
+                Clicks<span className="text-brand-orange">Library</span>
               </span>
-              <p className="text-[10px] text-slate-400 font-medium">User Community Portal</p>
+              <p className="text-[10px] text-brand-teal font-extrabold mt-1">User Community Portal</p>
             </div>
           </div>
 
@@ -653,15 +653,24 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
         <header className="px-6 py-4 bg-white border-b border-slate-200/90 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <span className="font-extrabold text-base sm:text-lg text-slate-900 font-['Outfit'] lg:hidden">
-              Clicks<span className="text-[#1e60f2]">Library</span>
+              Clicks<span className="text-brand-orange">Library</span>
             </span>
             <div className="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
               <span>Reputation Score:</span>
-              <span className="text-amber-500 font-extrabold">940 pts (Top 5%)</span>
+              <span className="text-brand-orange font-extrabold">940 pts (Top 5%)</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* View Public Directory Button */}
+            <button
+              onClick={() => onNavigate('home')}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-brand-orange text-xs font-bold transition-colors cursor-pointer shadow-2xs mr-1"
+              title="Return to Public Website Directory"
+            >
+              <Compass className="w-3.5 h-3.5 text-brand-teal" />
+              <span className="hidden sm:inline">Public Directory</span>
+            </button>
             {/* Notifications with interactive popover */}
             <div className="relative" ref={notificationsRef}>
               <button

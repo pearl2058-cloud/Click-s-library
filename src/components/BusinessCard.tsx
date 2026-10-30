@@ -42,7 +42,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
     return (
       <div 
         onClick={() => onSelect(listing)}
-        className="group bg-slate-900/80 hover:bg-slate-850/95 backdrop-blur-xl rounded-3xl border border-slate-800/80 hover:border-cyan-500/50 shadow-xl hover:shadow-cyan-950/30 transition-all duration-300 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 cursor-pointer text-white"
+        className="group bg-slate-900/80 hover:bg-slate-850/95 backdrop-blur-xl rounded-3xl border border-slate-800/80 hover:border-brand-orange/50 shadow-xl hover:shadow-brand-orange/10 transition-all duration-300 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 cursor-pointer text-white"
       >
         {/* Thumbnail */}
         <div className="relative w-full sm:w-52 h-44 sm:h-36 rounded-2xl overflow-hidden shrink-0 bg-slate-800">
@@ -73,7 +73,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
         {/* Info */}
         <div className="flex-1 min-w-0 space-y-2 w-full">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/70 px-2.5 py-0.5 rounded-lg border border-cyan-800/60">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-light bg-brand-teal/15 px-2.5 py-0.5 rounded-lg border border-brand-teal/30">
               {listing.subcategory}
             </span>
             {listing.affiliation && (
@@ -87,7 +87,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
             </span>
           </div>
 
-          <h3 className="text-lg font-extrabold text-white group-hover:text-cyan-400 transition-colors truncate">
+          <h3 className="text-lg font-extrabold text-white group-hover:text-brand-orange transition-colors truncate">
             {listing.name}
           </h3>
 
@@ -103,7 +103,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
 
           <div className="flex flex-wrap items-center gap-4 text-xs pt-1">
             <div className="flex items-center gap-1 text-slate-300 font-medium">
-              <MapPin className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-brand-teal-light shrink-0" />
               <span className="truncate">{listing.area}, {listing.city} {listing.province ? `• ${listing.province}` : ''}</span>
             </div>
             <div className="flex items-center gap-1 text-amber-400 font-bold">
@@ -153,7 +153,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
 
           <button
             onClick={(e) => onOpenInquiry(listing, e)}
-            className="w-full text-center px-4 py-2 rounded-xl text-xs font-bold text-cyan-300 bg-slate-800 hover:bg-cyan-600 hover:text-white transition-colors cursor-pointer border border-slate-700/80"
+            className="w-full text-center px-4 py-2 rounded-xl text-xs font-bold text-brand-teal-light bg-slate-800 hover:bg-brand-orange hover:border-brand-orange hover:text-white transition-colors cursor-pointer border border-slate-700/80"
           >
             Inquire / Details
           </button>
@@ -166,7 +166,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
   return (
     <div 
       onClick={() => onSelect(listing)}
-      className="group bg-slate-900/80 hover:bg-slate-850/95 backdrop-blur-xl rounded-3xl border border-slate-800/80 hover:border-cyan-500/50 shadow-xl hover:shadow-cyan-950/30 transition-all duration-300 flex flex-col overflow-hidden cursor-pointer hover:-translate-y-1 text-white"
+      className="group bg-slate-900/80 hover:bg-slate-850/95 backdrop-blur-xl rounded-3xl border border-slate-800/80 hover:border-brand-orange/50 shadow-xl hover:shadow-brand-orange/10 transition-all duration-300 flex flex-col overflow-hidden cursor-pointer hover:-translate-y-1 text-white"
     >
       {/* Cover Image & Badges */}
       <div className="relative h-48 sm:h-52 w-full bg-slate-800 overflow-hidden">
@@ -205,7 +205,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
             className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
               isSaved 
                 ? 'bg-rose-600 text-white shadow-md' 
-                : 'bg-black/50 hover:bg-slate-800 text-white hover:text-cyan-300 border border-white/20'
+                : 'bg-black/50 hover:bg-slate-800 text-white hover:text-brand-orange border border-white/20'
             }`}
             title={isSaved ? 'Saved to favorites' : 'Bookmark'}
           >
@@ -216,7 +216,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
         {/* Bottom image strip with City & NPR Price Tier */}
         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs">
           <span className="bg-slate-950/80 backdrop-blur-xs px-2.5 py-1 rounded-lg font-semibold text-[11px] flex items-center gap-1 border border-white/10 text-slate-200">
-            <MapPin className="w-3 h-3 text-cyan-400" />
+            <MapPin className="w-3 h-3 text-brand-teal-light" />
             <span>{listing.city}</span>
           </span>
           <span className="bg-slate-950/80 backdrop-blur-xs px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 border border-amber-400/30 text-amber-300">
@@ -231,7 +231,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
         <div>
           {/* Subcategory & Affiliation */}
           <div className="flex flex-wrap items-center gap-1.5 mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/70 px-2.5 py-0.5 rounded-md border border-cyan-800/60">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-brand-teal-light bg-brand-teal/15 px-2.5 py-0.5 rounded-md border border-brand-teal/30">
               {listing.subcategory}
             </span>
             {listing.affiliation && (
@@ -241,7 +241,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
             )}
           </div>
 
-          <h3 className="font-extrabold text-base sm:text-lg text-white group-hover:text-cyan-400 transition-colors line-clamp-1">
+          <h3 className="font-extrabold text-base sm:text-lg text-white group-hover:text-brand-orange transition-colors line-clamp-1">
             {listing.name}
           </h3>
 
@@ -295,7 +295,7 @@ export const BusinessCard: React.FC<BusinessCardProps> = ({
 
           <button
             onClick={(e) => onOpenInquiry(listing, e)}
-            className="flex-1 inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-2xl text-xs font-bold text-white bg-slate-800 hover:bg-gradient-to-r hover:from-blue-600 hover:to-cyan-600 transition-all shadow-md cursor-pointer border border-slate-700/80"
+            className="flex-1 inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-2xl text-xs font-bold text-white bg-slate-800 hover:bg-gradient-to-r hover:from-brand-orange hover:to-brand-teal transition-all shadow-md cursor-pointer border border-slate-700/80"
           >
             <span>View Details</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

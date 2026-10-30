@@ -91,6 +91,7 @@ import { AdminUserModal, AdminUser, UserRole, UserStatus, ALL_PERMISSIONS, ROLE_
 import { RolePermissionMatrix } from './RolePermissionMatrix';
 import { CategoryModal } from './CategoryModal';
 import { ProvinceCardModal } from './ProvinceCardModal';
+import { AdminProfileModal } from './AdminProfileModal';
 
 interface AdminDashboardProps {
   listings: BusinessListing[];
@@ -99,6 +100,7 @@ interface AdminDashboardProps {
   onSelectListing: (listing: BusinessListing) => void;
   onNavigate: (view: string) => void;
   currentUser?: AuthUser | null;
+  onUpdateCurrentUser?: (user: AuthUser) => void;
   onLogout?: () => void;
   categories?: CategoryItem[];
   onUpdateCategories?: React.Dispatch<React.SetStateAction<CategoryItem[]>>;
@@ -113,6 +115,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onSelectListing,
   onNavigate,
   currentUser,
+  onUpdateCurrentUser,
   onLogout,
   categories,
   onUpdateCategories,
@@ -188,6 +191,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [highlightedListingId, setHighlightedListingId] = useState<string | null>(null);
   const [highlightedUserId, setHighlightedUserId] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isAdminProfileModalOpen, setIsAdminProfileModalOpen] = useState(false);
+  const [userModuleSubTab, setUserModuleSubTab] = useState<'users' | 'roles'>('users');
 
   // -------------------------------------------------------------
   // LISTING CRUD MODAL STATE
@@ -945,20 +950,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* Top Logo */}
           <div 
             onClick={() => onNavigate('home')}
-            className="p-6 pb-4 border-b border-slate-100 flex items-center gap-3 cursor-pointer"
+            className="p-6 pb-4 border-b border-slate-100 flex items-center gap-3 cursor-pointer group"
           >
-            <div className="w-9 h-9 rounded-full bg-[#1e60f2] flex items-center justify-center text-white shadow-xs shrink-0">
-              <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 text-white" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="7" y1="5" x2="7" y2="19" />
-                <line x1="12" y1="4" x2="12" y2="20" />
-                <line x1="17" y1="6" x2="19" y2="19" />
-              </svg>
+            <div className="w-10 h-10 rounded-2xl bg-white p-1 flex items-center justify-center shadow-xs border border-slate-200 shrink-0 group-hover:scale-105 transition-transform">
+              <img 
+                src="/assets/aistudio/image_384131dd.png" 
+                alt="ClickDigitals Logo" 
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
               <span className="font-extrabold text-lg tracking-tight text-slate-900 font-['Outfit'] block leading-none">
-                Clicks<span className="text-[#1e60f2]">Library</span>
+                Clicks<span className="text-brand-orange">Library</span>
               </span>
-              <p className="text-[10px] text-slate-400 font-medium mt-1">Super Admin Command</p>
+              <p className="text-[10px] text-brand-teal font-extrabold mt-1 tracking-wide">ClickDigitals Super Admin</p>
             </div>
           </div>
 
@@ -1053,36 +1058,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
               <div className="space-y-1">
                 <button
-                  onClick={() => setActiveModule('users')}
+                  onClick={() => {
+                    setActiveModule('users');
+                    setUserModuleSubTab('users');
+                  }}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                    activeModule === 'users'
-                      ? 'bg-blue-50 text-blue-700 shadow-2xs font-bold'
+                    activeModule === 'users' || activeModule === 'admin-roles'
+                      ? 'bg-brand-teal/10 text-brand-teal shadow-2xs font-bold border border-brand-teal/20'
                       : 'text-slate-600 hover:bg-slate-50'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <Users className="w-4 h-4 text-emerald-600" />
-                    <span>User Management</span>
+                    <Users className="w-4 h-4 text-brand-teal" />
+                    <span>Users & Role Governance</span>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-                    {users.length}
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => setActiveModule('admin-roles')}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                    activeModule === 'admin-roles'
-                      ? 'bg-blue-50 text-blue-700 shadow-2xs font-bold'
-                      : 'text-slate-600 hover:bg-slate-50'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Key className="w-4 h-4 text-amber-500" />
-                    <span>Roles & Permissions</span>
-                  </div>
-                  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">
-                    RBAC
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-teal/15 text-brand-teal">
+                    {users.length} Users
                   </span>
                 </button>
 
@@ -1216,19 +1207,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
         {/* Super Admin User Footer with dynamic username */}
         <div 
-          onClick={() => setActiveModule('admin-roles')}
-          className="p-4 border-t border-slate-100 bg-slate-50/50 hover:bg-slate-100/80 transition-colors cursor-pointer group"
-          title="Logged In Admin Profile"
+          onClick={() => setIsAdminProfileModalOpen(true)}
+          className="p-4 border-t border-slate-100 bg-slate-50/50 hover:bg-brand-teal/5 transition-colors cursor-pointer group"
+          title="Click to Update Super Admin Information"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs ring-2 ring-blue-100">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-orange to-brand-teal text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs ring-2 ring-brand-teal/20">
               {activeUserName[0]?.toUpperCase() || '⚡'}
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-xs font-bold text-slate-900 group-hover:text-[#1e60f2] transition-colors block truncate">
+              <span className="text-xs font-bold text-slate-900 group-hover:text-brand-orange transition-colors block truncate">
                 {activeUserName}
               </span>
-              <span className="text-[10px] text-[#1e60f2] font-extrabold uppercase truncate block">
+              <span className="text-[10px] text-brand-teal font-extrabold uppercase truncate block">
                 {activeUserRole}
               </span>
             </div>
@@ -1409,20 +1400,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             {/* Super Admin Profile Pill Button */}
             <div 
-              onClick={() => setActiveModule('admin-roles')}
-              className="flex items-center gap-2 p-1.5 pl-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer group"
-              title="Super Admin Profile"
+              onClick={() => setIsAdminProfileModalOpen(true)}
+              className="flex items-center gap-2 p-1.5 pl-2.5 rounded-2xl bg-slate-100 hover:bg-brand-orange/10 border border-transparent hover:border-brand-orange/30 transition-colors cursor-pointer group"
+              title="Click to Update Super Admin Information"
             >
-              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-[10px] font-black shrink-0">
+              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-brand-orange to-brand-teal text-white flex items-center justify-center text-[10px] font-black shrink-0">
                 {activeUserName[0]?.toUpperCase() || '⚡'}
               </div>
-              <span className="text-xs font-bold text-slate-800 group-hover:text-[#1e60f2] transition-colors hidden sm:inline">
+              <span className="text-xs font-bold text-slate-800 group-hover:text-brand-orange transition-colors hidden sm:inline">
                 {activeUserName}
               </span>
-              <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-700 hidden md:inline uppercase">
+              <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-brand-teal/15 text-brand-teal hidden md:inline uppercase">
                 {activeUserRole}
               </span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1e60f2] transition-colors" />
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-orange transition-colors" />
             </div>
           </div>
         </header>
@@ -1436,21 +1427,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {activeModule === 'dashboard' && (
             <div className="space-y-6 animate-in fade-in">
               
-              {/* 1. NAMASTE HERO GREETING BANNER (EXACT USER DASHBOARD DESIGN) */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white shadow-xl relative overflow-hidden">
+              {/* 1. NAMASTE HERO GREETING BANNER (CLICKDIGITALS BRAND THEMED) */}
+              <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-brand-navy via-[#1F3D60] to-brand-teal text-white shadow-xl relative overflow-hidden border border-brand-teal/20">
                 <div className="relative z-10 space-y-3">
                   <h1 className="text-2xl sm:text-3xl font-black font-['Outfit'] tracking-tight flex items-center gap-2.5">
                     <span>👋 Namaste, {activeUserName}</span>
                   </h1>
-                  <p className="text-xs sm:text-sm text-blue-100 max-w-2xl leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
                     Welcome to Clicks Library Super Admin Command Center. Manage verified business listings, govern platform users, customize role permissions, and audit directory transactions across Nepal.
                   </p>
 
-                  {/* Direct Action Buttons matching User Dashboard */}
+                  {/* Direct Action Buttons */}
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <button
                       onClick={handleOpenAddListing}
-                      className="px-5 py-2.5 rounded-2xl bg-white text-blue-700 font-extrabold text-xs sm:text-sm hover:bg-blue-50 transition-all shadow-sm cursor-pointer flex items-center gap-1.5"
+                      className="px-5 py-2.5 rounded-2xl bg-brand-orange hover:bg-brand-orange-hover text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-brand-orange/20 cursor-pointer flex items-center gap-1.5"
                     >
                       <Plus className="w-4 h-4" />
                       <span>+ Add Business Listing</span>
@@ -1458,23 +1449,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                     <button
                       onClick={() => handleOpenAddUser('user')}
-                      className="px-5 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5"
+                      className="px-5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 border border-white/20"
                     >
                       <Plus className="w-4 h-4" />
                       <span>+ Add New User</span>
                     </button>
 
                     <button
-                      onClick={() => setActiveModule('admin-roles')}
-                      className="px-5 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5"
-                    >
-                      <Key className="w-4 h-4 text-amber-300" />
-                      <span>Roles & Permissions (RBAC)</span>
-                    </button>
-
-                    <button
                       onClick={() => setActiveModule('reviews')}
-                      className="px-5 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5"
+                      className="px-5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition-all cursor-pointer flex items-center gap-1.5 border border-white/20"
                     >
                       <Star className="w-4 h-4 text-amber-300" />
                       <span>Review Moderation</span>
@@ -2072,32 +2055,75 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           )}
 
           {/* ======================================================== */}
-          {/* MODULE: USER MANAGEMENT CRUD */}
+          {/* MODULE: USER MANAGEMENT & ROLES CRUD (MERGED GOVERNANCE) */}
           {/* ======================================================== */}
-          {activeModule === 'users' && (
+          {(activeModule === 'users' || activeModule === 'admin-roles') && (
             <div className="space-y-6 animate-in fade-in">
               
-              {/* Header with Add User Button */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
+              {/* Header with Sub-Tabs & Add User Button */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-slate-900 font-['Outfit']">
-                    User Accounts & Identity Administration
+                    User Governance & Role Permissions (RBAC)
                   </h2>
                   <p className="text-xs text-slate-500">
-                    Add new users, edit details, switch roles, adjust status (Active / Suspended / Banned), and audit permissions.
+                    Add new users, edit details, switch roles, adjust status, and audit permission matrices.
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Unified Sub-Tabs for User Accounts & RBAC */}
+                  <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUserModuleSubTab('users');
+                        setActiveModule('users');
+                      }}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        (userModuleSubTab === 'users' && activeModule !== 'admin-roles')
+                          ? 'bg-brand-navy text-white shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      User Accounts ({users.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUserModuleSubTab('roles');
+                        setActiveModule('users');
+                      }}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                        (userModuleSubTab === 'roles' || activeModule === 'admin-roles')
+                          ? 'bg-brand-navy text-white shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <Key className="w-3.5 h-3.5 text-brand-orange" />
+                      <span>Roles & Permissions (RBAC)</span>
+                    </button>
+                  </div>
+
                   <button
                     onClick={() => handleOpenAddUser('user')}
-                    className="px-5 py-2.5 rounded-2xl bg-[#1e60f2] hover:bg-blue-700 text-white font-extrabold text-xs transition-colors cursor-pointer shadow-xs flex items-center gap-2"
+                    className="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orange-hover text-white font-extrabold text-xs transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
                   >
                     <Plus className="w-4 h-4" />
                     <span>+ Add New User</span>
                   </button>
                 </div>
               </div>
+
+              {(userModuleSubTab === 'roles' || activeModule === 'admin-roles') ? (
+                <RolePermissionMatrix
+                  users={users}
+                  onOpenAddUser={handleOpenAddUser}
+                  onEditUser={handleOpenEditUser}
+                  showToast={showToast}
+                />
+              ) : (
+                <>
 
               {/* Filters & Search Toolbar */}
               <div className="p-4 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-3">
@@ -2157,8 +2183,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     Showing {filteredUsers.length} of {users.length} User Accounts
                   </span>
                   <button
-                    onClick={() => setActiveModule('admin-roles')}
-                    className="text-xs font-bold text-blue-600 hover:underline cursor-pointer flex items-center gap-1"
+                    onClick={() => setUserModuleSubTab('roles')}
+                    className="text-xs font-bold text-brand-orange hover:underline cursor-pointer flex items-center gap-1"
                   >
                     <Key className="w-3.5 h-3.5" />
                     <span>View Role Permission Matrix</span>
@@ -2267,6 +2293,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </table>
                 </div>
               </div>
+              </>
+              )}
 
             </div>
           )}
@@ -3213,6 +3241,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           setToastMessage('Geographic card removed successfully');
         }}
         existingProvinces={allProvinces}
+      />
+
+      {/* 7. SUPER ADMINISTRATOR PROFILE UPDATE MODAL */}
+      <AdminProfileModal
+        isOpen={isAdminProfileModalOpen}
+        onClose={() => setIsAdminProfileModalOpen(false)}
+        currentUser={currentUser}
+        onSaveAdmin={(updated) => {
+          if (onUpdateCurrentUser) {
+            onUpdateCurrentUser({
+              ...(currentUser || { role: 'superadmin' }),
+              name: updated.name,
+              email: updated.email,
+            });
+          }
+          logAuditAction('Admin Profile Updated', `Admin updated profile details for ${updated.name}`);
+        }}
+        showToast={showToast}
       />
 
     </div>

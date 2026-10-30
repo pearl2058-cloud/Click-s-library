@@ -786,14 +786,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     <button
                       type="submit"
                       disabled={isVerifying || (lockoutTimer !== null && lockoutTimer > 0)}
-                      className="w-full rounded-2xl py-3 px-4 text-sm font-bold text-slate-950 tracking-wide transition-all duration-300 cursor-pointer shadow-[0_4px_20px_rgba(202,164,85,0.4)] hover:shadow-[0_8px_25px_rgba(202,164,85,0.6)] hover:brightness-105 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
+                      className="w-full rounded-2xl py-3 px-4 text-sm font-bold text-white tracking-wide transition-all duration-300 cursor-pointer shadow-[0_4px_20px_rgba(247,147,30,0.4)] hover:shadow-[0_8px_25px_rgba(247,147,30,0.6)] hover:brightness-105 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
                       style={{
-                        background: 'linear-gradient(135deg, #e6c875 0%, #caa455 50%, #9f7d32 100%)',
+                        background: 'linear-gradient(135deg, var(--brand-orange) 0%, #d97706 100%)',
                       }}
                     >
                       {isVerifying ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                          <Loader2 className="w-4 h-4 animate-spin text-white" />
                           <span>Signing In...</span>
                         </>
                       ) : (
@@ -845,7 +845,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                               setMode('signup');
                               setErrorMessage(null);
                             }}
-                            className="text-amber-300 font-semibold hover:underline cursor-pointer"
+                            className="text-[var(--brand-orange)] font-semibold hover:underline cursor-pointer"
                           >
                             Sign up
                           </button>
@@ -859,7 +859,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                               setMode('login');
                               setErrorMessage(null);
                             }}
-                            className="text-amber-300 font-semibold hover:underline cursor-pointer"
+                            className="text-[var(--brand-orange)] font-semibold hover:underline cursor-pointer"
                           >
                             Sign in
                           </button>

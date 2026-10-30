@@ -110,8 +110,8 @@ export const NepalGeographicSection: React.FC<NepalGeographicSectionProps> = ({
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/60 text-cyan-300 text-xs font-bold border border-cyan-800/50 mb-2">
-            <Compass className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-teal/15 text-brand-teal-light text-xs font-bold border border-brand-teal/30 mb-2">
+            <Compass className="w-3.5 h-3.5 text-brand-teal-light" />
             <span>Nepal Geographic Distribution & 7 Provinces Hub</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit'] tracking-tight">
@@ -127,7 +127,7 @@ export const NepalGeographicSection: React.FC<NepalGeographicSectionProps> = ({
           <button
             type="button"
             onClick={handleOpenAdd}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white shadow-md transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-brand-orange to-brand-orange-hover hover:from-brand-orange-hover hover:to-brand-orange text-white shadow-md shadow-brand-orange/20 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Province / Region</span>
@@ -146,12 +146,12 @@ export const NepalGeographicSection: React.FC<NepalGeographicSectionProps> = ({
             <div
               key={p.id || p.name}
               onClick={() => onSelectProvince(p.name)}
-              className="group relative bg-slate-900/70 hover:bg-slate-850/90 backdrop-blur-xl rounded-3xl p-4 sm:p-5 border border-slate-800/80 hover:border-cyan-500/50 shadow-lg hover:shadow-cyan-950/30 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between text-white"
+              className="group relative bg-slate-900/70 hover:bg-slate-850/90 backdrop-blur-xl rounded-3xl p-4 sm:p-5 border border-slate-800/80 hover:border-brand-orange/50 shadow-lg hover:shadow-brand-orange/10 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between text-white"
             >
               <div>
                 {/* Top Row: Nepali Name & Growth / Edit Controls */}
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-bold text-slate-400 group-hover:text-cyan-400 transition-colors">
+                  <span className="text-xs font-bold text-slate-400 group-hover:text-brand-orange transition-colors">
                     {p.nepaliName}
                   </span>
                   
@@ -166,7 +166,7 @@ export const NepalGeographicSection: React.FC<NepalGeographicSectionProps> = ({
                       type="button"
                       onClick={(e) => handleOpenEdit(p, e)}
                       title={`Edit ${p.name}`}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-brand-orange hover:bg-slate-800 transition-colors cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                     </button>
@@ -174,8 +174,8 @@ export const NepalGeographicSection: React.FC<NepalGeographicSectionProps> = ({
                 </div>
 
                 {/* Province Title */}
-                <h3 className="font-extrabold text-base text-white font-['Outfit'] group-hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-cyan-400 shrink-0" />
+                <h3 className="font-extrabold text-base text-white font-['Outfit'] group-hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-brand-teal-light shrink-0" />
                   <span>{p.name}</span>
                 </h3>
 
@@ -201,7 +201,7 @@ export const NepalGeographicSection: React.FC<NepalGeographicSectionProps> = ({
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
                     Directory Share
                   </span>
-                  <span className="text-xs font-extrabold text-cyan-400 group-hover:text-cyan-300">
+                  <span className="text-xs font-extrabold text-brand-teal-light group-hover:text-brand-teal">
                     {percentage}% of Nepal
                   </span>
                 </div>
@@ -217,7 +217,7 @@ export const NepalGeographicSection: React.FC<NepalGeographicSectionProps> = ({
               </div>
 
               {/* Hover Click Indicator Bar */}
-              <div className="mt-3 flex items-center justify-between text-[11px] font-bold text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="mt-3 flex items-center justify-between text-[11px] font-bold text-brand-orange opacity-0 group-hover:opacity-100 transition-opacity">
                 <span>Filter listings in {p.name}</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </div>

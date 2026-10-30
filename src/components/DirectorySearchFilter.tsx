@@ -67,14 +67,14 @@ export const DirectorySearchFilter: React.FC<DirectorySearchFilterProps> = ({
         <div className="flex items-center gap-3">
           <h3 className="font-extrabold text-lg text-white font-['Outfit'] flex items-center gap-2">
             <span>Verified Results</span>
-            <span className="text-xs bg-cyan-950/80 text-cyan-300 px-2.5 py-0.5 rounded-full font-bold border border-cyan-800/60">
+            <span className="text-xs bg-brand-orange/15 text-brand-orange px-2.5 py-0.5 rounded-full font-bold border border-brand-orange/30">
               {totalResults} {totalResults === 1 ? 'place' : 'places'}
             </span>
           </h3>
           {hasActiveFilters && (
             <button
               onClick={onResetFilters}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 hover:text-cyan-300 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-orange hover:text-brand-orange-light cursor-pointer transition-colors"
             >
               <X className="w-3.5 h-3.5" />
               <span>Reset All</span>
@@ -90,7 +90,7 @@ export const DirectorySearchFilter: React.FC<DirectorySearchFilterProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Quick search by institution, location, or specialty..."
-            className="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-700/80 focus:border-cyan-400 focus:outline-hidden bg-slate-950/70 text-white placeholder:text-slate-500 transition-colors"
+            className="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-700/80 focus:border-brand-teal focus:ring-1 focus:ring-brand-teal/30 focus:outline-hidden bg-slate-950/70 text-white placeholder:text-slate-500 transition-colors"
           />
           {searchQuery && (
             <button
@@ -109,7 +109,7 @@ export const DirectorySearchFilter: React.FC<DirectorySearchFilterProps> = ({
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'grid' 
-                  ? 'bg-slate-800 text-cyan-400 shadow-sm' 
+                  ? 'bg-slate-800 text-brand-orange shadow-sm' 
                   : 'text-slate-400 hover:text-slate-200'
               }`}
               title="Grid View"
@@ -120,7 +120,7 @@ export const DirectorySearchFilter: React.FC<DirectorySearchFilterProps> = ({
               onClick={() => setViewMode('list')}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'list' 
-                  ? 'bg-slate-800 text-cyan-400 shadow-sm' 
+                  ? 'bg-slate-800 text-brand-orange shadow-sm' 
                   : 'text-slate-400 hover:text-slate-200'
               }`}
               title="List View"
@@ -203,11 +203,11 @@ export const DirectorySearchFilter: React.FC<DirectorySearchFilterProps> = ({
             onClick={() => setOnlyOpenNow(!onlyOpenNow)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-colors cursor-pointer border ${
               onlyOpenNow
-                ? 'bg-cyan-950/80 text-cyan-300 border-cyan-700/60 shadow-sm'
+                ? 'bg-brand-teal/20 text-brand-teal-light border-brand-teal/60 shadow-sm'
                 : 'bg-slate-950/60 text-slate-400 border-slate-700/70 hover:bg-slate-850 hover:text-slate-200'
             }`}
           >
-            <Clock className={`w-3.5 h-3.5 ${onlyOpenNow ? 'text-cyan-400' : 'text-slate-500'}`} />
+            <Clock className={`w-3.5 h-3.5 ${onlyOpenNow ? 'text-brand-teal-light' : 'text-slate-500'}`} />
             <span>Open Now (NPT)</span>
           </button>
         </div>

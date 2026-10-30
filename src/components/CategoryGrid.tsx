@@ -180,7 +180,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
           {selectedCategory !== 'all' && (
             <button
               onClick={() => onSelectCategory('all')}
-              className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 underline cursor-pointer"
+              className="text-xs font-semibold text-brand-teal-light hover:text-brand-teal underline cursor-pointer"
             >
               Reset to all categories
             </button>
@@ -190,7 +190,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
             <button
               type="button"
               onClick={handleOpenAdd}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white shadow-md transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-brand-orange to-brand-orange-hover hover:from-brand-orange-hover hover:to-brand-orange text-white shadow-md shadow-brand-orange/20 transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Category</span>
@@ -212,7 +212,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
               onClick={() => onSelectCategory(cat.id)}
               className={`relative bg-slate-900/70 hover:bg-slate-850/90 backdrop-blur-xl rounded-3xl p-4 sm:p-5 border transition-all duration-300 flex items-start gap-4 cursor-pointer group shadow-lg hover:-translate-y-1 ${hoverClass} ${
                 isSelected
-                  ? 'border-cyan-400 ring-2 ring-cyan-500/25 bg-slate-800/95 shadow-cyan-500/10'
+                  ? 'border-brand-orange ring-2 ring-brand-orange/30 bg-slate-800/95 shadow-brand-orange/10'
                   : 'border-slate-800/80'
               }`}
             >
@@ -226,7 +226,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
               {/* Text Info */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-1">
-                  <h3 className="font-bold text-white text-base font-['Outfit'] group-hover:text-cyan-400 transition-colors truncate">
+                  <h3 className="font-bold text-white text-base font-['Outfit'] group-hover:text-brand-orange transition-colors truncate">
                     {cat.name}
                   </h3>
 

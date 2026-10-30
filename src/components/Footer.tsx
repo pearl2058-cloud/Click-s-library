@@ -47,30 +47,22 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={() => onNavigate('home')}
               className="flex items-center gap-3 cursor-pointer group"
             >
-              {/* Circular blue badge with 3 vertical bars logo matching Header */}
-              <div className="w-10 h-10 rounded-full bg-[#1e60f2] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform shrink-0">
-                <svg 
-                  viewBox="0 0 24 24" 
-                  fill="none" 
-                  className="w-5 h-5 text-white" 
-                  stroke="currentColor" 
-                  strokeWidth="2.6" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                >
-                  <line x1="7" y1="5" x2="7" y2="19" />
-                  <line x1="12" y1="4" x2="12" y2="20" />
-                  <line x1="17" y1="6" x2="19" y2="19" />
-                </svg>
+              {/* ClickDigitals logo badge */}
+              <div className="w-11 h-11 rounded-2xl bg-white p-1 flex items-center justify-center shadow-md shadow-brand-orange/20 group-hover:scale-105 transition-transform shrink-0 border border-slate-700/60">
+                <img 
+                  src="/assets/aistudio/image_384131dd.png" 
+                  alt="ClickDigitals Logo" 
+                  className="w-full h-full object-contain"
+                />
               </div>
 
               <div>
                 <span className="font-extrabold text-2xl tracking-tight text-white font-['Outfit']">
-                  Clicks<span className="text-[#1e60f2]">Library</span>
+                  Clicks<span className="text-brand-orange">Library</span>
                 </span>
                 <span className="text-slate-600 mx-2">|</span>
-                <span className="text-xs font-bold text-blue-400 uppercase tracking-wider bg-blue-950/60 px-2 py-0.5 rounded border border-blue-800/50">
-                  Nepal Directory
+                <span className="text-xs font-bold text-brand-teal-light uppercase tracking-wider bg-brand-teal/15 px-2 py-0.5 rounded border border-brand-teal/30">
+                  by ClickDigitals
                 </span>
               </div>
             </div>
@@ -88,8 +80,8 @@ export const Footer: React.FC<FooterProps> = ({
                 <Coins className="w-3.5 h-3.5 text-amber-400" />
                 <span>All Tariffs in NPR (रू)</span>
               </span>
-              <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-blue-300 font-semibold flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-blue-400" />
+              <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-brand-teal-light font-semibold flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-brand-teal-light" />
                 <span>Real-Time NPT Status</span>
               </span>
             </div>
@@ -98,14 +90,14 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 2: Compare Competitors (SEO Links) */}
           <div className="space-y-3">
             <h4 className="font-bold text-sm text-white font-['Outfit'] tracking-wider uppercase flex items-center gap-1.5">
-              <Scale className="w-4 h-4 text-[#1e60f2]" />
+              <Scale className="w-4 h-4 text-brand-orange" />
               <span>Comparisons</span>
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
               <li>
                 <button 
                   onClick={() => onNavigate('compare-hub')}
-                  className="font-bold text-blue-400 hover:text-blue-300 transition-colors cursor-pointer"
+                  className="font-bold text-brand-orange hover:text-brand-orange-light transition-colors cursor-pointer"
                 >
                   Comparison Hub (/compare)
                 </button>
@@ -122,77 +114,6 @@ export const Footer: React.FC<FooterProps> = ({
               ))}
             </ul>
           </div>
-
-          {/* Column 4: Portals & Helplines */}
-          <div className="space-y-3">
-            <h4 className="font-bold text-sm text-white font-['Outfit'] tracking-wider uppercase">
-              Portals & Directory
-            </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
-              <li>
-                <button
-                  onClick={() => onNavigate('calendar')}
-                  className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-semibold transition-colors cursor-pointer"
-                >
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>Nepal Business & Events Calendar</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('blog')}
-                  className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-semibold transition-colors cursor-pointer"
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Nepal Business Blog & Photo Essays</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('fluid')}
-                  className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 font-semibold transition-colors cursor-pointer"
-                >
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                  <span>Interactive Fluid Simulation (WebGPU)</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('admin-dashboard')}
-                  className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-bold transition-colors cursor-pointer"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Admin Control Center</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={onOpenEmergency}
-                  className="inline-flex items-center gap-1.5 text-rose-400 hover:text-rose-300 font-medium transition-colors cursor-pointer"
-                >
-                  <ShieldAlert className="w-3.5 h-3.5" />
-                  <span>National Helplines (100/102)</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={onOpenAddBusiness}
-                  className="hover:text-white transition-colors cursor-pointer font-semibold text-emerald-400"
-                >
-                  + Add Free Business Listing
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('sitemap')}
-                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
-                >
-                  <Network className="w-3.5 h-3.5 text-slate-500" />
-                  <span>HTML Sitemap & SEO Index</span>
-                </button>
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* Emergency Ticker Strip */}
@@ -205,7 +126,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           <button
             onClick={onOpenEmergency}
-            className="px-3.5 py-1.5 rounded-lg bg-[#1e60f2] hover:bg-blue-700 text-white font-bold text-xs shrink-0 cursor-pointer shadow-sm transition-colors"
+            className="px-3.5 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orange-hover text-white font-bold text-xs shrink-0 cursor-pointer shadow-md shadow-brand-orange/20 transition-colors"
           >
             Emergency Board
           </button>

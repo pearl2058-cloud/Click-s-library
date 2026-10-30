@@ -194,16 +194,16 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ defaultEmail
   return (
     <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-6 sm:p-8 lg:p-10 shadow-2xl">
       {/* Decorative ambient background lights matching website theme */}
-      <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#1e60f2]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 -right-24 w-80 h-80 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-brand-teal/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* Left Column: Value Proposition & Live Counter */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-[#1e60f2]/30 text-blue-400 text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#1e60f2] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-orange/15 border border-brand-orange/30 text-brand-orange text-xs font-semibold">
+              <span className="w-2 h-2 rounded-full bg-brand-orange animate-pulse" />
               <span>Real-Time Nepal Business Dispatch</span>
             </div>
 
@@ -218,7 +218,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ defaultEmail
             {/* Value Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-300">
               <div className="flex items-center gap-2 bg-slate-800/60 rounded-xl p-2.5 border border-slate-700/60">
-                <CheckCircle2 className="w-4 h-4 text-[#1e60f2] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-brand-orange shrink-0" />
                 <span>Monthly verified additions list</span>
               </div>
               <div className="flex items-center gap-2 bg-slate-800/60 rounded-xl p-2.5 border border-slate-700/60">
@@ -226,11 +226,11 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ defaultEmail
                 <span>Zero spam, 1-click unsubscribe</span>
               </div>
               <div className="flex items-center gap-2 bg-slate-800/60 rounded-xl p-2.5 border border-slate-700/60">
-                <Calendar className="w-4 h-4 text-indigo-400 shrink-0" />
+                <Calendar className="w-4 h-4 text-brand-teal-light shrink-0" />
                 <span>Upcoming Nepal trade expos & fairs</span>
               </div>
               <div className="flex items-center gap-2 bg-slate-800/60 rounded-xl p-2.5 border border-slate-700/60">
-                <Users className="w-4 h-4 text-blue-400 shrink-0" />
+                <Users className="w-4 h-4 text-brand-teal-light shrink-0" />
                 <span>
                   {isLoadingCount ? '1,420+' : `${liveSubscriberCount.toLocaleString()}+`} active subscribers
                 </span>
@@ -260,7 +260,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ defaultEmail
                       }}
                       placeholder="e.g. founder@company.com.np"
                       disabled={isSubmitting}
-                      className="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#1e60f2] focus:ring-2 focus:ring-[#1e60f2]/20 transition-all disabled:opacity-50"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 transition-all disabled:opacity-50"
                     />
                   </div>
                   {error && (
@@ -292,8 +292,8 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ defaultEmail
                           onClick={() => togglePref(pref.id)}
                           className={`text-xs px-3 py-1.5 rounded-lg border font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
                             isSelected
-                              ? 'bg-[#1e60f2] text-white border-[#1e60f2] shadow-xs'
-                              : 'bg-slate-950 text-slate-300 border-slate-700/80 hover:border-slate-600 hover:text-white'
+                              ? 'bg-brand-orange text-white border-brand-orange shadow-xs'
+                              : 'bg-slate-950 text-slate-300 border-slate-700/80 hover:border-brand-teal hover:text-white'
                           }`}
                         >
                           {isSelected && <Check className="w-3 h-3 text-white" />}
@@ -308,7 +308,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ defaultEmail
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#1e60f2] hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition-all active:scale-98 disabled:opacity-60 cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-gradient-to-r from-brand-orange to-brand-orange-hover hover:from-brand-orange-hover hover:to-brand-orange text-white font-semibold text-sm shadow-md shadow-brand-orange/25 transition-all active:scale-98 disabled:opacity-60 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>

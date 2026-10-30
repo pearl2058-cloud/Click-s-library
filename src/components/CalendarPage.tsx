@@ -479,7 +479,7 @@ END:VCALENDAR`;
                   setNewEvent(prev => ({ ...prev, date: selectedDateStr }));
                   setIsSubmitModalOpen(true);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-blue-600/30 cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-brand-orange to-brand-orange-hover hover:from-brand-orange-hover hover:to-brand-orange text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-brand-orange/30 cursor-pointer active:scale-95"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Event</span>
@@ -512,7 +512,7 @@ END:VCALENDAR`;
                     <select
                       value={currentYear}
                       onChange={(e) => handleYearChange(parseInt(e.target.value, 10))}
-                      className="appearance-none bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 font-extrabold text-base sm:text-lg px-2.5 py-1 pr-6 rounded-xl cursor-pointer focus:outline-hidden"
+                      className="appearance-none bg-brand-teal/20 hover:bg-brand-teal/30 border border-brand-teal/40 text-brand-teal-light font-extrabold text-base sm:text-lg px-2.5 py-1 pr-6 rounded-xl cursor-pointer focus:outline-hidden"
                     >
                       {availableYears.map(yr => (
                         <option key={yr} value={yr} className="bg-slate-900 text-white font-normal">
@@ -520,7 +520,7 @@ END:VCALENDAR`;
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="w-3.5 h-3.5 text-blue-300 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <ChevronDown className="w-3.5 h-3.5 text-brand-teal-light absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
@@ -556,7 +556,7 @@ END:VCALENDAR`;
                 onClick={() => setViewMode('month')}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   viewMode === 'month' 
-                    ? 'bg-blue-600 text-white shadow-md' 
+                    ? 'bg-brand-orange text-white shadow-md' 
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -566,7 +566,7 @@ END:VCALENDAR`;
                 onClick={() => setViewMode('agenda')}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   viewMode === 'agenda' 
-                    ? 'bg-blue-600 text-white shadow-md' 
+                    ? 'bg-brand-teal text-white shadow-md' 
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >

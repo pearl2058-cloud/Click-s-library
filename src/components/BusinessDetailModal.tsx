@@ -234,7 +234,7 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
                       key={idx}
                       onClick={() => setSelectedImageIndex(idx)}
                       className={`relative w-20 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                        selectedImageIndex === idx ? 'border-red-600 scale-105' : 'border-transparent opacity-70 hover:opacity-100'
+                        selectedImageIndex === idx ? 'border-brand-orange scale-105' : 'border-transparent opacity-70 hover:opacity-100'
                       }`}
                     >
                       <img src={img} alt="thumb" className="w-full h-full object-cover" />
@@ -386,7 +386,7 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
                 onClick={() => setActiveTab('overview')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 ${
                   activeTab === 'overview'
-                    ? 'border-red-600 text-red-600'
+                    ? 'border-brand-orange text-brand-orange'
                     : 'border-transparent text-slate-500 hover:text-slate-800'
                 }`}
               >
@@ -398,7 +398,7 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
                 onClick={() => setActiveTab('qrcode')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 ${
                   activeTab === 'qrcode'
-                    ? 'border-violet-600 text-violet-600 font-bold'
+                    ? 'border-brand-teal text-brand-teal font-bold'
                     : 'border-transparent text-slate-500 hover:text-slate-800'
                 }`}
               >
@@ -409,7 +409,7 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
                 onClick={() => setActiveTab('reviews')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 ${
                   activeTab === 'reviews'
-                    ? 'border-violet-600 text-violet-600 font-bold'
+                    ? 'border-brand-orange text-brand-orange font-bold'
                     : 'border-transparent text-slate-500 hover:text-slate-800'
                 }`}
               >
@@ -422,7 +422,7 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
                 onClick={() => setActiveTab('inquiry')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 ${
                   activeTab === 'inquiry'
-                    ? 'border-red-600 text-red-600'
+                    ? 'border-brand-orange text-brand-orange'
                     : 'border-transparent text-slate-500 hover:text-slate-800'
                 }`}
               >
@@ -432,7 +432,7 @@ export const BusinessDetailModal: React.FC<BusinessDetailModalProps> = ({
                 onClick={() => setActiveTab('claim')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 ${
                   activeTab === 'claim'
-                    ? 'border-red-600 text-red-600'
+                    ? 'border-brand-orange text-brand-orange'
                     : 'border-transparent text-slate-500 hover:text-slate-800'
                 }`}
               >

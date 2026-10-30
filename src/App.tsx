@@ -618,7 +618,7 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="relative min-h-screen flex flex-col text-slate-100 selection:bg-brand-orange/30 selection:text-brand-orange">
       {/* Whole Background Interactive Fluid Simulation (WebGPU) */}
       <div className="fixed inset-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
         <InteractiveFluid
@@ -784,7 +784,7 @@ export default function App() {
               ) : (
                 /* Empty state */
                 <div className="bg-slate-900/80 backdrop-blur-xl rounded-3xl p-8 sm:p-12 text-center border border-slate-800/80 shadow-2xl space-y-4 max-w-lg mx-auto text-white">
-                  <div className="w-16 h-16 rounded-2xl bg-cyan-950/70 border border-cyan-800/60 text-cyan-400 flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 rounded-2xl bg-brand-orange/15 border border-brand-orange/40 text-brand-orange flex items-center justify-center mx-auto">
                     <Frown className="w-8 h-8" />
                   </div>
                   <h3 className="font-extrabold text-xl text-white font-['Outfit']">
@@ -802,7 +802,7 @@ export default function App() {
                     </button>
                     <button
                       onClick={() => setIsAddBusinessOpen(true)}
-                      className="px-4 py-2 rounded-xl text-xs font-bold text-cyan-300 bg-cyan-950/80 hover:bg-cyan-900/90 border border-cyan-800/60 cursor-pointer transition-colors"
+                      className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-orange hover:bg-brand-orange-hover shadow-md shadow-brand-orange/20 cursor-pointer transition-colors"
                     >
                       + List Your Business
                     </button>
@@ -813,8 +813,8 @@ export default function App() {
               {/* Nationwide Nepal 7 Provinces Highlight Strip */}
               <div className="mt-12 bg-slate-900/80 backdrop-blur-xl rounded-3xl p-6 sm:p-10 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800/80">
                 <div className="space-y-2 max-w-2xl">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-teal/20 text-brand-teal-light text-xs font-bold border border-brand-teal/40">
+                    <ShieldCheck className="w-4 h-4 text-brand-teal-light" />
                     <span>Clicks Library • Nationwide Verified Network</span>
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-extrabold font-['Outfit']">
@@ -830,7 +830,7 @@ export default function App() {
                     const el = document.getElementById('directory-results');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white hover:from-blue-500 hover:to-cyan-400 transition-all shadow-lg shadow-blue-500/20 shrink-0 cursor-pointer"
+                  className="px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-brand-orange to-brand-teal hover:from-brand-orange-hover hover:to-brand-teal-hover text-white transition-all shadow-lg shadow-brand-orange/25 shrink-0 cursor-pointer"
                 >
                   Explore All Nepal Listings
                 </button>

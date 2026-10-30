@@ -71,7 +71,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Headline */}
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-['Outfit'] text-white">
           Real-Time Verified Directory for <br className="hidden sm:inline" />
-          <span className="bg-gradient-to-r from-violet-400 via-purple-300 to-indigo-300 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-brand-orange via-amber-300 to-brand-teal-light bg-clip-text text-transparent">
             The Whole of Nepal
           </span>
         </h1>
@@ -97,7 +97,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search verified business, university, hospital, or city..."
-                className="w-full pl-11 pr-4 py-3 text-sm sm:text-base rounded-2xl border border-slate-800 bg-slate-950/60 focus:border-cyan-400 focus:bg-slate-950/90 focus:outline-hidden text-white placeholder:text-slate-500 font-medium transition-colors"
+                className="w-full pl-11 pr-4 py-3 text-sm sm:text-base rounded-2xl border border-slate-800 bg-slate-950/60 focus:border-brand-teal focus:ring-1 focus:ring-brand-teal/40 focus:bg-slate-950/90 focus:outline-hidden text-white placeholder:text-slate-500 font-medium transition-colors"
               />
             </div>
 
@@ -119,7 +119,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* City Dropdown */}
             <div className="w-full md:w-48 relative border-t md:border-t-0 md:border-l border-slate-800/80 pt-2 md:pt-0">
               <div className="flex items-center">
-                <MapPin className="w-4 h-4 text-cyan-400 ml-2.5 shrink-0" />
+                <MapPin className="w-4 h-4 text-brand-teal-light ml-2.5 shrink-0" />
                 <select
                   value={selectedCity}
                   onChange={(e) => setSelectedCity(e.target.value)}
@@ -137,7 +137,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Search Button */}
             <button
               type="submit"
-              className="w-full md:w-auto px-7 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-blue-500/20 active:scale-98"
+              className="w-full md:w-auto px-7 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-brand-orange to-brand-teal hover:from-brand-orange-hover hover:to-brand-teal-hover transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-brand-orange/25 active:scale-98"
             >
               <Search className="w-4 h-4 text-white" />
               <span>Explore</span>
@@ -152,7 +152,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               key={idx}
               onClick={() => handleQuickSearch(item)}
-              className="px-3 py-1 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 transition-colors cursor-pointer"
+              className="px-3 py-1 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-brand-orange hover:border-brand-orange/40 border border-slate-700/80 transition-colors cursor-pointer"
             >
               {item.label}
             </button>

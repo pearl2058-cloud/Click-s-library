@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-orange: #F7931E;
+  --color-brand-orange-hover: #E07D10;
+  --color-brand-orange-light: #FFB356;
+  --color-brand-teal: #008080;
+  --color-brand-teal-hover: #006666;
+  --color-brand-teal-light: #00A8A8;
+  --color-brand-navy: #1D3557;
+  --color-brand-navy-dark: #0B192C;
+}
+
+:root {
+  --brand-orange: #F7931E;
+  --brand-orange-hover: #E07D10;
+  --brand-teal: #008080;
+  --brand-teal-light: #00A8A8;
+  --brand-navy: #1D3557;
+  --brand-navy-dark: #0B192C;
+}
+
 /* Subtle shimmer & pulse animations for verified Nepal businesses badge */
 @keyframes verified-shimmer {
   0% {
