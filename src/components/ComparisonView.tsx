@@ -235,12 +235,6 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <button
-                onClick={onOpenAddBusiness}
-                className="px-6 py-3.5 rounded-xl font-bold text-sm bg-red-600 hover:bg-red-700 text-white shadow-lg transition-all cursor-pointer"
-              >
-                List Your Business for Free
-              </button>
-              <button
                 onClick={() => onNavigate('home')}
                 className="px-6 py-3.5 rounded-xl font-bold text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all cursor-pointer"
               >
